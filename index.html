@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя библиотека | Учет книг</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-book"></i> Моя личная библиотека</h1>
+            <p class="subtitle">Учет прочитанных и планируемых книг</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Левая колонка - форма добавления книги -->
+        <section class="sidebar">
+            <h2><i class="fas fa-plus-circle"></i> Добавить новую книгу</h2>
+            <form id="book-form" class="book-form">
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Название книги *</label>
+                    <input type="text" id="title" placeholder="Например: Мастер и Маргарита" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author"><i class="fas fa-user-edit"></i> Автор(ы) *</label>
+                    <input type="text" id="author" placeholder="Например: Михаил Булгаков" required>
+                    <small>Несколько авторов через запятую</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="year"><i class="fas fa-calendar-alt"></i> Год издания</label>
+                    <input type="number" id="year" min="1000" max="2030" placeholder="Например: 1966">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> Жанр(ы)</label>
+                    <div class="genre-tags">
+                        <span class="genre-tag" data-genre="Роман">Роман</span>
+                        <span class="genre-tag" data-genre="Фантастика">Фантастика</span>
+                        <span class="genre-tag" data-genre="Детектив">Детектив</span>
+                        <span class="genre-tag" data-genre="Фэнтези">Фэнтези</span>
+                        <span class="genre-tag" data-genre="Научная">Научная</span>
+                        <span class="genre-tag" data-genre="Поэзия">Поэзия</span>
+                    </div>
+                    <input type="text" id="custom-genre" placeholder="Или введите свой жанр">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-bookmark"></i> Статус</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="status" value="planned" checked>
+                            <span class="radio-custom"></span>
+                            Запланирована
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="status" value="reading">
+                            <span class="radio-custom"></span>
+                            Читаю сейчас
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="status" value="read">
+                            <span class="radio-custom"></span>
+                            Прочитана
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating"><i class="fas fa-star"></i> Оценка</label>
+                    <div class="rating-stars">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="rating" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes"><i class="fas fa-sticky-note"></i> Заметки</label>
+                    <textarea id="notes" rows="3" placeholder="Ваши заметки о книге..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Добавить в библиотеку
+                </button>
+                <button type="button" id="clear-form" class="btn btn-secondary">
+                    <i class="fas fa-broom"></i> Очистить форму
+                </button>
+            </form>
+        </section>
+
+        <!-- Правая колонка - список книг -->
+        <section class="book-list-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> Все книги в библиотеке</h2>
+                <div class="filters">
+                    <select id="filter-status" class="filter-select">
+                        <option value="all">Все статусы</option>
+                        <option value="planned">Запланированные</option>
+                        <option value="reading">Читаю сейчас</option>
+                        <option value="read">Прочитанные</option>
+                    </select>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search" placeholder="Поиск по названию или автору...">
+                    </div>
+                </div>
+            </div>
+
+            <div id="book-list" class="book-list">
+                <div class="empty-state">
+                    <i class="fas fa-book-open fa-3x"></i>
+                    <h3>Ваша библиотека пуста</h3>
+                    <p>Добавьте первую книгу, используя форму слева</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-books">0</span>
+                    <span class="stat-label">Всего книг</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="read-books">0</span>
+                    <span class="stat-label">Прочитано</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="planned-books">0</span>
+                    <span class="stat-label">Запланировано</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Система учета личной библиотеки &copy; 2024</p>
+            <p class="footer-note">Данные хранятся только в вашем браузере</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
